@@ -1,1 +1,1 @@
-work in progress
+**Large-scale dependency mapping for prediction (work in progress).** In a retrospective test, the search generated over 7 million candidate moves, including one that matched the substance of a politician’s actual reply.
