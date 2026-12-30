@@ -1,45 +1,38 @@
 # JunkEval
 
-**Predict the next move. Find the moves that change the outcome.**
+**A model cannot rank an answer it never generates.**
 
-JunkEval is an AI research project about choices, their links and their effects. It asks three separate questions: what could happen next, what is likely to happen, and which choice works best?
+JunkEval studies how choices interact to change the set of possible outcomes. The goal is to find overlooked options, predict human choices and measure their effects.
 
-## 275 more exact answers. None lost.
+## Selected findings
 
-On 1,747 WikiSQL development examples, adding visible table data helped recover 275 more correct SQL queries. Every query that was correct before stayed correct.
+### 18.0% → 33.7% exact SQL queries
 
-| Test | Before | After |
+A fixed rule used visible table values to recover 275 more exact queries on 1,747 WikiSQL development examples. No previously correct query was lost.
+
+| | Baseline | With table evidence |
 | :--- | ---: | ---: |
-| 502 examples | 98 | **173** |
-| 1,245 examples | 216 | **416** |
-| Total accuracy | 18.0% | **33.7%** |
+| Exact queries | 314 | **589** |
+| Matching local SQL execution | 439 | **746** |
 
-The key was to use the data to generate new answers, not just rank the old ones.
+The new evidence recovered answers missing from the original models' candidate lists.
 
-## Why choices cannot always be scored alone
+### 53 costly combinations of individually free choices
 
-Consider a schedule with an optimal length of 55. Thirteen choices can each be changed on their own at no extra cost.
+In the FT06 scheduling problem, 13 choices could each be reversed without changing the optimal schedule length of 55.
 
-- **53 of 312** pairs of changes made the best schedule worse.
-- Seven three-way conflicts escaped pairwise tests.
-- Some pairs raised the shortest possible schedule from 55 to 61.
+Exact enumeration found 53 costly pairs among 312 tested joint orientations. Seven minimal three-way conflicts escaped pairwise checks. Some combinations raised the shortest possible schedule to 61.
 
-A choice can be free on its own and costly in combination. JunkEval studies how to use this structure to find options that a model might miss.
+Ordinary exact solvers verified the joint constraints.
 
-## Two models can be better than one
+### Complementary predictors
 
-When models make different mistakes, their agreement and disagreement can carry useful information.
+A context-based mixture of two models gained **0.394 bits per reply** over their strongest fixed blend on 4,022 historical replies. It assigned higher probability to the actual reply in 72% of cases.
 
-On 4,022 recorded replies, a model that learned when to lean on each of two predictors improved on their strongest fixed blend. It assigned more probability to the actual reply in 72% of cases. The gain was 0.394 bits per reply, or about 1.31 times the geometric mean probability.
+A locally trained mixture also gained 0.139 bits per reply on MultiLIGHT.
 
-A local version also improved prediction on MultiLIGHT by 0.139 bits per reply.
+## Research direction
 
-## Research status
+Learn how constraints interact to generate overlooked possibilities, rather than only scoring a fixed list. Test those possibilities against actual human choices and independently measurable outcomes.
 
-These are selected results from 1,135 research rounds as of December 30, 2026. Other tests included human chess and Othello moves, dialogue, planning and resource allocation.
-
-The SQL and dialogue results are historical development tests. The scheduling result is an exact finite calculation that a standard joint solver can also reproduce. None establishes a new general-purpose model or real-time foresight.
-
-The next goal is to transfer this idea to free-form language. Generate missing possibilities, predict which one a person will choose, and test the effects separately.
-
-Work in progress. No model or benchmark package has been released in this repository yet.
+*Development and exact-computation results through round 1135 (December 2026). Model and replay code pending release.*
